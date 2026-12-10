@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="DietVika — трекер порций методом рук. Как установить приложение на iPhone и Android.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>DietVika — Выдохни. Здесь не нужно считать калории</title>
+<style>
+:root{--bg:#f3f5ef;--ink:#14231a;--mut:#58665d;--g:#227641;--card:#fff;--ln:#d9dfd3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a14;--ink:#eaf1ea;--mut:#9fb0a4;--card:#18261d;--ln:#2a3a2f}}
+:root[data-theme=dark]{--bg:#101a14;--ink:#eaf1ea;--mut:#9fb0a4;--card:#18261d;--ln:#2a3a2f}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Avenir Next","Segoe UI",system-ui,sans-serif}
+h1,h2{line-height:1.12;margin:0 0 .5em;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(28px,4vw,40px)}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+.w{max-width:1040px;margin:auto;padding:0 20px}.s{padding:72px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.rev>:first-child{order:2}
+.ph2{display:flex;gap:14px;justify-content:center}.ph2 img{width:min(46%,230px);height:auto}
+.mut{color:var(--mut)}.note{border-left:2px solid var(--g);padding-left:14px;color:var(--mut)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln)}
+nav .w{display:flex;align-items:center;gap:22px;height:56px;font-size:15px}
+nav b{margin-right:auto;font-size:18px}nav a{text-decoration:none}
+.btn{display:inline-block;padding:12px 20px;border-radius:12px;border:1px solid var(--ln);background:var(--card);text-decoration:none;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.btn.p{background:var(--g);border-color:var(--g);color:#fff}
+.btn small{display:block;font-weight:400;font-size:13px}
+.bs{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.hands{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.hands div{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px 12px;text-align:center}
+.hands i{display:block;font-size:46px;font-style:normal;line-height:1.2}.hands b{display:block}.hands span{font-size:14px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chip,.tg button{font:inherit;padding:10px 16px;border-radius:99px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true],.tg button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:22px 24px}
+#plan .box{background:var(--bg)}#plan .box+.box{margin-top:14px}
+ol{padding-left:20px}[hidden]{display:none!important}
+.sea{background:#2d3e4b;color:#eef2f4}.sea .g2{display:grid;grid-template-columns:1fr 1fr}
+.sea .g2>div{padding:36px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:200px}
+.sea .g2>div p{margin:0}.fl{font-size:72px}
+
+footer{border-top:1px solid var(--ln);padding:48px 0 32px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:28px 0}
+footer a{display:block;text-decoration:none;margin:4px 0}footer p a{display:inline;margin:0;text-decoration:underline}
+
+@media(max-width:760px){body{font-size:15px}h1{font-size:29px}h2{font-size:22px}.s{padding:40px 0}.w{padding:0 16px}.two{grid-template-columns:1.15fr .85fr;gap:14px}header .two{grid-template-columns:1.1fr .9fr}header .ph2 img{width:100%!important}nav a.l{display:none}.ph2{display:block;position:relative;padding-bottom:16%}.ph2 img{width:72%}.ph2 img+img{position:absolute;right:0;top:10%}header .ph2{padding-bottom:0}.hands{grid-template-columns:repeat(4,1fr);gap:6px}.hands div{padding:10px 3px}.hands i{font-size:30px}.hands b{font-size:13px}.hands span{font-size:11px;line-height:1.3;overflow-wrap:anywhere}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.chip{flex:none;white-space:nowrap;font-size:14px}.bs{gap:8px;flex-wrap:nowrap}.bs .btn{flex:1;padding:10px 8px;font-size:14px;text-align:center}header .bs{flex-wrap:wrap}.sea .g2{grid-template-columns:1fr 1fr}.sea .g2>div{padding:14px;min-height:150px}.sea .g2 p{font-size:14px!important}.fl{font-size:48px}footer{font-size:14px}footer .cols{grid-template-columns:1fr 1fr;gap:16px}footer .cols>div:first-child{grid-column:1/-1}}
+
+.ph2 img{border-radius:16px;box-shadow:0 10px 24px #10221822;max-width:100%;object-fit:contain}
+.install{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.install .card{padding:20px;border-radius:16px;border:1px solid var(--ln);background:var(--card);scroll-margin-top:12px}
+.install h3{display:flex;align-items:center;gap:8px;margin:0}
+.install h3 svg{width:24px;height:24px}
+@media(max-width:600px){
+  .install,.two,header .two{grid-template-columns:1fr}
+  .rev>:first-child{order:0}
+  .ph2{display:flex;position:static;padding-bottom:0}
+  .ph2 img,.ph2 img+img{position:static;width:min(46%,210px)}
+  .sea .g2>div{min-height:110px}
+}
+</style></head><body>
+<nav><div class="w"><b>⛵ DietVika</b><a class="l" href="#metod">Метод</a><a class="l" href="#plan">Как это работает</a><a class="l" href="#vnutri">Возможности</a><a class="l" href="#mission">Миссия</a><a class="btn p" href="#install" style="padding:8px 14px">Установить</a></div></nav>
+
+<header class="s"><div class="w two"><div>
+<h1>Выдохни. Здесь не нужно считать калории</h1>
+<p><i>Для тех, кто хочет питаться лучше и наслаждаться едой</i></p>
+<p>Простой способ питаться сбалансированно без весов, фотографий и подсчёта калорий. Всё, что тебе нужно, — твоя рука. Отмечай порции и пользуйся понятными ориентирами, чтобы лучше понимать свой рацион и постепенно формировать здоровые привычки.</p>
+<div class="bs"><a class="btn p" href="#iphone">Установить на iPhone<small>через Safari</small></a><a class="btn" href="../DietVika-1.0.apk" download>Скачать для Android<small>APK, 190 КБ</small></a></div>
+<p><a href="#install">Как установить</a></p>
+<p class="mut" style="font-size:15px">Без регистрации. Все отметки хранятся только в твоём телефоне.</p></div>
+<div class="ph2"><img src="img/today.webp" width="585" height="1170" alt="Экран «Сегодня» с кольцами порций" style="width:min(80%,300px)"></div></div></header>
+
+<section class="s" id="metod"><div class="w"><h2>Метод порций</h2>
+<p>Приложение помогает отслеживать питание и придерживаться выбранных целей через порции основных групп продуктов — без необходимости постоянно взвешивать еду и считать калории.</p>
+<p>Для удобства используется метод порций рукой: ладонь, кулак, горсть и палец помогают приблизительно оценивать количество еды в повседневной жизни.</p>
+<div class="hands"><div><i>✋</i><b>Ладонь</b><span>ориентир для порции белка</span></div><div><i>✊</i><b>Кулак</b><span>ориентир для порции овощей и фруктов</span></div><div><i>🤲</i><b>Горсть</b><span>ориентир для порции зерновых и бобовых</span></div><div><i>👍</i><b>Палец</b><span>ориентир для порции масла: кончик большого пальца</span></div></div>
+<p class="note">В основе подхода — научно обоснованные рекомендации по здоровому питанию.</p></div></section>
+
+
+
+<section class="s" id="plan" style="background:var(--card)"><div class="w"><h2>Выбери свой путь</h2>
+<p>Выбери, что про тебя.</p>
+<div class="chips" id="chips"><button class="chip" aria-pressed="true">Надоело считать калории</button><button class="chip" aria-pressed="false">Хочу есть разнообразнее</button><button class="chip" aria-pressed="false">Работаю со специалистом</button><button class="chip" aria-pressed="false">Я специалист</button></div>
+<div class="box" id="who" aria-live="polite"></div>
+<div class="box" id="pa"><b>Самостоятельно</b><p>Ответь на несколько вопросов, чтобы подобрать план питания. Отмечай порции рукой и отслеживай питание в удобном темпе.</p><a href="../#/calc">Подобрать план</a></div>
+
+<div class="box" id="pc" hidden><b>План — ориентир, а не догма</b><p>Рекомендованный план показывает, к чему можно прийти. Но если у клиента в рационе почти нет зерновых, овощей или молочных продуктов, начинать сразу с полной нормы нереалистично. Поставь на этот период меньше порций, чем в рекомендованном плане: шаг за шагом клиент приближается к нему.</p><p class="note">Например: по плану 5 порций зерновых в день, а клиент почти не ест их. На этой неделе в плане клиента 2 порции, и в приложении он видит именно их.</p><b>Как это работает</b><ol><li>Рассчитай суточную потребность клиента в энергии.</li><li>Составь план под цели клиента или под его текущий рацион.</li><li>Отправь клиенту ссылкой: план сам встанет в приложение.</li></ol><a href="../#/vika">Открыть конструктор плана</a></div><p class="mut" style="margin-top:18px;font-size:15px">Приложение не заменяет консультацию специалиста.</p></div></section>
+
+<section class="s" id="vnutri" style="padding-bottom:0"><div class="w"><div class="two"><div><h2>Без запретов и чувства вины</h2><p>Отмечай любимый десерт или пиццу как свободный приём пищи. Еда для удовольствия — часть рациона.</p><p class="mut">Расширяй рацион постепенно. Для формирования и закрепления привычки нужно время.</p></div><div class="ph2"><img loading="lazy" decoding="async" src="img/free-meal.webp" width="585" height="1170" alt="Свободный приём пищи в трекере"><img loading="lazy" decoding="async" src="img/portion-fv.webp" width="585" height="1170" alt="Пример порции фруктов и овощей"></div></div></div></section>
+
+<section class="s" style="padding-bottom:0"><div class="w"><div class="two rev"><div><h2>«Что доесть»</h2><p>Приложение показывает, каких порций не хватает до дневных ориентиров. А вечернее напоминание поможет не забыть об этом.</p></div><div class="ph2"><img loading="lazy" decoding="async" src="img/today.webp" width="585" height="1170" alt="Экран «Сегодня» с подсказкой «Что доесть»"><img loading="lazy" decoding="async" src="img/reminder.webp" width="585" height="1170" alt="Настройка вечернего напоминания"></div></div></div></section>
+
+<section class="s" style="padding-bottom:0"><div class="w"><div class="two"><div><h2>Отслеживай свой прогресс и делись им</h2><p>Кольца дня помогают держать фокус, календарь показывает, как прошёл день. А тренды недели показывают, что получается хорошо и что можно улучшить. Работаешь со специалистом? Отправь ему недельную сводку.</p></div><div class="ph2"><img loading="lazy" decoding="async" src="img/calendar.webp" width="585" height="1170" alt="Календарь ровных дней"><img loading="lazy" decoding="async" src="img/summary.webp" width="585" height="1170" alt="Недельная сводка"></div></div></div></section>
+
+<section class="s" style="padding-bottom:0"><div class="w"><div class="two rev"><div><h2>Цель</h2><p><i>Твоя цель — как маяк, который помогает не сбиться с пути.</i></p><p>Напиши любую цель своими словами, например «есть больше бобовых». Она всегда будет перед глазами и напомнит, к чему ты идёшь.</p></div><div class="ph2"><img loading="lazy" decoding="async" src="img/goal.webp" width="585" height="1170" alt="Карточка «Моя цель»" style="width:min(90%,340px)"></div></div></div></section>
+
+<section class="s" style="padding-bottom:0"><div class="w"><div class="two"><div><h2>Шпаргалки по питанию</h2><p>Не знаешь, к какой группе отнести продукт, как разложить сложное блюдо или где прячется сахар? Шпаргалки подскажут.</p></div><div class="ph2"><img loading="lazy" decoding="async" src="img/portions.webp" width="585" height="1170" alt="Справочник «По темам»"><img loading="lazy" decoding="async" src="img/dishes.webp" width="585" height="1170" alt="Шпаргалка «Сложные блюда»"></div></div></div></section>
+
+<section class="s"><div class="w"><div class="two rev"><div><h2>Меняй тему под настроение</h2><p class="mut">Светлая и тёмная версии приложения.</p></div><div class="ph2"><img loading="lazy" decoding="async" src="img/today-dark.webp" width="585" height="1170" alt="Тёмная тема"><img loading="lazy" decoding="async" src="img/today.webp" width="585" height="1170" alt="Светлая тема"></div></div></div></section>
+
+<section class="sea" id="mission"><div class="g2">
+<div><p style="font-size:22px">Мы все можем меняться. Штурвал в твоих руках, и чтобы доплыть до своего берега, важно не сбиваться с курса. Цель — как маяк: она подсвечивает направление.</p></div>
+<div style="background:#3b5566" title="Заглушка вместо фото"><span class="fl">⛵</span></div>
+<div style="background:#1f2d38" title="Заглушка вместо фото"><span class="fl">⚓</span></div>
+<div style="background:#a8a9a6;color:#1b2229"><p style="font-size:22px">У каждого свой путь. Скорость движения может быть разной: можно грести самому или сесть в лодку, в пути встретится шторм, а иногда подует попутный ветер. Главное — продолжать путь, и однажды ты окажешься там, куда держишь курс.</p></div></div>
+</section><section class="s" id="install">
+  <div class="w">
+
+    <h2 style="margin-top:10px">Как поставить приложение</h2>
+    <div class="install">
+      <div class="card" id="android">
+        <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Android</h3>
+        <ol>
+          <li>Нажми <b>«Скачать для Android»</b>.</li>
+          <li>Открой скачанный файл <b>DietVika-1.0.apk</b> из уведомления или папки «Загрузки».</li>
+          <li>Телефон спросит, можно ли устанавливать приложения из браузера. Нажми <b>«Настройки»</b> и включи <b>«Разрешить из этого источника»</b>, затем вернись назад.</li>
+          <li>Нажми <b>«Установить»</b>. Если появится Play Защита, выбери <b>«Всё равно установить»</b>: приложения просто нет в Google Play.</li>
+          <li>Открой DietVika и выбери, как начать: подобрать план, вставить ссылку от специалиста или посмотреть демо.</li>
+        </ol>
+        <a class="btn p" href="../DietVika-1.0.apk" download>Скачать APK</a>
+      </div>
+      <div class="card" id="iphone">
+        <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.2.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.47-3.7zM14.1 5.84c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.28z"/></svg>iPhone</h3>
+        <ol>
+          <li>Открой приложение по кнопке ниже <b>в Safari</b>. Если ссылка открылась в мессенджере, выбери «Открыть в Safari».</li>
+          <li>Нажми кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх) внизу экрана.</li>
+          <li>Пролистай вниз и выбери <b>«На экран „Домой“»</b>, затем <b>«Добавить»</b>.</li>
+          <li>Дальше открывай DietVika иконкой на экране. Приложение работает и без интернета.</li>
+        </ol>
+        <a class="btn p" href="../">Открыть приложение</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+<footer><div class="w">
+<div class="cols">
+  <div><b>⛵ DietVika</b><p class="mut">Выдохни. Здесь не нужно считать калории.</p></div>
+  <div><b>Разделы</b><a href="#metod">Метод порций</a><a href="#plan">Как это работает</a><a href="#vnutri">Возможности</a><a href="#mission">Миссия</a></div>
+  <div><b>Связь</b><a href="https://t.me/raiseyouup">Написать Вике в Telegram</a><a href="../">Открыть приложение</a></div>
+</div>
+<p class="mut">Приложение не заменяет консультацию специалиста.</p>
+<p class="mut">© <time id="year">2026</time> DietVika</p>
+</div></footer>
+<script>
+const descriptions = [
+  "Здесь не нужно считать калории и взвешивать еду. Отмечай, что ешь, в одно касание: размер порции подскажет рука.",
+  "Отслеживай прогресс, ставь цель и расширяй рацион в своём темпе.",
+  "Если специалист поделился планом по ссылке, открой её: настройки загрузятся в приложение. Недельную сводку можно отправить специалисту.",
+  "Рассчитай потребность клиента в энергии, составь план под его цели и отправь ссылкой.",
+];
+const chips = [...document.querySelectorAll(".chip")];
+const description = document.getElementById("who");
+const selfPlan = document.getElementById("pa");
+const specialistPlan = document.getElementById("pc");
+function selectPath(index) {
+  chips.forEach((chip, position) => chip.setAttribute("aria-pressed", index === position));
+  description.textContent = descriptions[index];
+  selfPlan.hidden = index > 1;
+  specialistPlan.hidden = index !== 3;
+}
+chips.forEach((chip, index) => chip.addEventListener("click", () => selectPath(index)));
+selectPath(0);
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body></html>
