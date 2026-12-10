@@ -1,5 +1,5 @@
 // Калькулятор для специалиста: расход энергии (TEE) по NASEM 2023 для взрослых 19+,
-// нижняя граница BMR по Mifflin–St Jeor и подбор уровня плана (таблица Вики 1600–3200).
+// справочный BMR по Mifflin–St Jeor и подбор уровня плана (таблица Вики 1600–3200).
 // Клиенту эти числа не показываются.
 
 import { LEVELS, MAX_LEVEL, MIN_LEVEL } from "./plan";
@@ -57,7 +57,7 @@ export function teeNasem(sex: Sex, act: Activity, age: number, heightCm: number,
   return a + b * age + c * heightCm + d * weightKg;
 }
 
-/** Mifflin–St Jeor: только как нижняя граница при снижении веса */
+/** Mifflin–St Jeor: справочная оценка базового обмена */
 export function bmrMifflin(sex: Sex, age: number, heightCm: number, weightKg: number): number {
   return 10 * weightKg + 6.25 * heightCm - 5 * age + (sex === "m" ? 5 : -161);
 }

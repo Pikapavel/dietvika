@@ -17,7 +17,7 @@ export interface Plan {
   start: ISODate;
   goals?: Partial<Goals>;
   water?: number;
-  /** вегетарианский план: белок ×1,5 к обычной цели (если Вика не задала число сама) */
+  /** Вегетарианский план: цель по белку ×1,5 и подбор продуктов */
   veg?: boolean;
   /** бобовые: порций за неделю (0–14), без поля — LEG_WEEK_DEFAULT */
   legWeek?: number;
@@ -69,24 +69,23 @@ export const USDA_PROT_PER_PORTION = 3;
 
 export const VEG_PROTEIN_FACTOR = 1.5;
 
-/** Цели по таблице с учётом вегетарианского плана (белок ×1,5, округление до 0,5) */
 export function suggestedGoals(kcal: number, veg: boolean): Goals {
   const base = tableGoals(kcal);
-  if (veg) base.prot = Math.round(base.prot * VEG_PROTEIN_FACTOR * 2) / 2;
+  if (veg) base.prot = Math.round(base.prot * VEG_PROTEIN_FACTOR);
   return base;
 }
 
-/** Итоговые дневные цели (таблица, вегетарианский белок, поправки специалиста), в порциях */
+/** Итоговые дневные цели по таблице и поправкам специалиста, в целых порциях */
 export function planGoals(plan: Plan): Goals {
   const base = suggestedGoals(plan.kcal, !!plan.veg);
   for (const g of DAILY_IDS) {
     const o = plan.goals?.[g];
-    if (typeof o === "number" && o >= 0) base[g] = o;
+    if (typeof o === "number" && Number.isFinite(o) && o >= 0) base[g] = Math.round(o);
   }
   return base;
 }
 
-/** Бобовые по умолчанию — 3 порции в неделю (решение Вики 16.10) */
+/** Бобовые по умолчанию — 4 порции в неделю */
 export const LEG_WEEK_DEFAULT = 4;
 
 export function legWeekGoal(plan: Plan): number {
@@ -147,8 +146,12 @@ export function sanitizePlan(raw: unknown): Plan | null {
     if (goals.fv === undefined && (fruit !== undefined || veg !== undefined)) {
       goals.fv = fvGoal(fruit ?? 2.5, veg ?? 2.5);
     }
-    // ссылка до 30.10: белок в oz-eq (ладонь = 3) → порции, округление до ½
-    if (o.u !== 2 && goals.prot !== undefined) goals.prot = Math.round((goals.prot / USDA_PROT_PER_PORTION) * 2) / 2;
+    // Ссылка до 30.10: сначала переводим белок из oz-eq в порции (ладонь = 3).
+    if (o.u !== 2 && goals.prot !== undefined) goals.prot /= USDA_PROT_PER_PORTION;
+    for (const g of DAILY_IDS) {
+      const goal = goals[g];
+      if (goal !== undefined) goals[g] = Math.round(goal);
+    }
     if (Object.keys(goals).length) plan.goals = goals;
   }
   if (o.veg === true) plan.veg = true;

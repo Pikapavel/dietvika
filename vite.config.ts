@@ -31,7 +31,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,woff2}", "assets/*.webp"],
         // лендинг start/ живёт отдельно от приложения и в офлайн-кэш не попадает
         globIgnores: ["start/**"],
         navigateFallback: "index.html",

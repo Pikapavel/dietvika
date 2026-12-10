@@ -5,17 +5,29 @@ import { today as todayIso } from "../dates";
 import { legWeekGoal, planGoals, type Plan } from "../plan";
 import type { AppData } from "../store";
 import { SugarSheet } from "../components/SugarSheet";
-import { HandIcon } from "../components/HandIcon";
 import { Sheet } from "../components/Sheet";
 import { ExampleDay, HandsGrid, Tips } from "../components/Method";
 import { go } from "../store";
 import { EMOJI, GroupSheet, groupEmoji } from "./Today";
-import { FREE, GROUPS, WATER, type GroupId } from "../units";
+import { GROUPS, type GroupId } from "../units";
+import porridge from "../assets/dishes/porridge.webp";
+import herring from "../assets/dishes/herring.webp";
+import peanutToast from "../assets/dishes/peanut-toast.webp";
+import fishToast from "../assets/dishes/fish-toast.webp";
+import borscht from "../assets/dishes/borscht.webp";
 
 /** Порядок плиток по макету Вики: фрукты и овощи, зерновые, бобовые, белки, молочные */
 const TOPICS: GroupId[] = ["fv", "grain", "leg", "prot", "dairy"];
 
-type Open = GroupId | "sugar" | "tips" | "day" | null;
+type Open = GroupId | "sugar" | "tips" | "day" | "dishes" | null;
+
+const DISHES = [
+  { title: "Каша на молоке с ягодами и орехами", image: porridge, groups: "Крупа — зерновые, молоко — молочные, ягоды и банан — фрукты, орехи — белок." },
+  { title: "Селёдка под шубой", image: herring, groups: "Свёкла и морковь — овощи, картофель — зерновые, селёдка — белок, майонез — масла и жиры." },
+  { title: "Бутерброд с арахисовой пастой и бананом", image: peanutToast, groups: "Хлеб — 1 порция зерновых, арахисовая паста — ½ порции белка, банан — ½ порции фруктов." },
+  { title: "Бутерброд с рыбой", image: fishToast, groups: "Хлеб — 1 порция зерновых, рыба — ½ порции белка. Сливочное масло относится к маслам и жирам, творожный сыр — к молочным." },
+  { title: "Борщ", image: borscht, groups: "Свёкла, капуста и морковь — овощи, картофель — зерновые, мясо — белок." },
+];
 
 export function Portions({ data, plan }: { data: AppData; plan: Plan }) {
   const [open, setOpen] = useState<Open>(null);
@@ -47,15 +59,18 @@ export function Portions({ data, plan }: { data: AppData; plan: Plan }) {
             <span className="temoji" aria-hidden="true">🍬</span><span>Сахар</span>
           </button>
           <button className="topic wide" onClick={() => setOpen("tips")} aria-haspopup="dialog">
-            <span className="temoji" aria-hidden="true">💡</span><span>Советы: масло, соль, вода, свободный приём пищи</span>
+            <span className="temoji" aria-hidden="true">💡</span><span>Советы</span>
           </button>
           <button className="topic wide" onClick={() => setOpen("day")} aria-haspopup="dialog">
             <span className="temoji" aria-hidden="true">🍽️</span><span>Пример дня</span>
           </button>
+          <button className="topic wide" onClick={() => setOpen("dishes")} aria-haspopup="dialog">
+            <span className="temoji" aria-hidden="true">🥣</span><span>Сложные блюда</span>
+          </button>
         </div>
       </section>
 
-      {open && open !== "sugar" && open !== "tips" && open !== "day" && (
+      {open && open !== "sugar" && open !== "tips" && open !== "day" && open !== "dishes" && (
         <GroupSheet g={open} date={now} isToday data={data} goal={open === "leg" ? legWeekGoal(plan) : goals[open]} veg={veg} onClose={() => setOpen(null)} />
       )}
       {open === "sugar" && <SugarSheet onClose={() => setOpen(null)} />}
@@ -63,19 +78,6 @@ export function Portions({ data, plan }: { data: AppData; plan: Plan }) {
         <Sheet label="Советы" onClose={() => setOpen(null)}>
           <SimpleHead title="Советы" onClose={() => setOpen(null)} />
           <Tips onSugar={() => setOpen("sugar")} />
-          <div className="hint">
-            <HandIcon shape="drop" color="var(--water)" />
-            <div><h3 style={{ color: "var(--water)" }}>{WATER.name}</h3><p style={{ marginTop: 4 }}><strong>{WATER.hint}</strong></p><p className="muted">{WATER.why}</p></div>
-          </div>
-          <div className="hint">
-            <HandIcon shape="star" color="var(--free)" />
-            <div>
-              <h3 style={{ color: "var(--free)" }}>{FREE.name}</h3>
-              <p style={{ marginTop: 4 }}><strong>{FREE.hint} Отмечай столько, сколько было, — без лимита.</strong></p>
-              <p className="muted">{FREE.why}</p>
-              <p style={{ marginTop: 4 }}>Что сюда относится: {FREE.kinds.map((k) => k.toLowerCase()).join("; ")}.</p>
-            </div>
-          </div>
         </Sheet>
       )}
       {open === "day" && (
@@ -83,6 +85,19 @@ export function Portions({ data, plan }: { data: AppData; plan: Plan }) {
           <SimpleHead title="Пример дня" onClose={() => setOpen(null)} />
           <p className="muted small">Как приёмы пищи за день набирают все группы. Точное число порций — в твоём плане.</p>
           <div className="card"><ExampleDay /></div>
+        </Sheet>
+      )}
+      {open === "dishes" && (
+        <Sheet label="Сложные блюда" onClose={() => setOpen(null)}>
+          <SimpleHead title="Сложные блюда" onClose={() => setOpen(null)} />
+          <p className="muted small">Раздели блюдо на ингредиенты и отметь порцию каждого по его группе. Количество зависит от рецепта и от того, сколько ты съел.</p>
+          {DISHES.map(({ title, image, groups }) => (
+            <article key={title} className="card dish-card">
+              <img src={image} alt="" decoding="async" />
+              <h3>{title}</h3>
+              <p>{groups}</p>
+            </article>
+          ))}
         </Sheet>
       )}
     </>

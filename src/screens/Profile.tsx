@@ -242,7 +242,7 @@ export function Profile({ data, plan }: { data: AppData; plan: Plan }) {
 
         <details className="card paste">
           <summary>Новый план от специалиста</summary>
-          <PasteLink compact />
+          <PasteLink />
         </details>
 
         <div className="card">

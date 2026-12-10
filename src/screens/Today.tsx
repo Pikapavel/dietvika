@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import foodsData from "../data/foods.json";
 import { cheatFor } from "../data/cheatsheet";
 import { addDays, longDate, today as todayIso, type ISODate } from "../dates";
@@ -27,6 +27,8 @@ export function Today({ data, plan }: { data: AppData; plan: Plan }) {
   const now = todayIso();
   const [date, setDate] = useState<ISODate>(now);
   const [open, setOpen] = useState<Open>(null);
+  const [legActions, setLegActions] = useState(false);
+  const legTouch = useRef<{ id: number; x: number; y: number } | null>(null);
   // ссылка «Напомнить вечером» внутри «Что доесть» — пока напоминание не добавляли
   const [reminder, setReminder] = useState(savedReminder);
   const isToday = date === now;
@@ -93,7 +95,7 @@ export function Today({ data, plan }: { data: AppData; plan: Plan }) {
               <span className="dot" style={{ background: `var(--${behind})` }} />
               <div><strong>Что доесть.</strong> {nudgeText(behind, goals[behind] - eaten[behind], !!plan.veg)}{remind}</div>
             </div>
-          ) : legLeft > 1e-9 ? (
+          ) : !data.legumesHidden && legLeft > 1e-9 ? (
             <div className="nudge" role="status">
               <span className="dot" style={{ background: "var(--leg)" }} />
               <div><strong>Кольца дня закрыты.</strong> {nudgeText("leg", legLeft)}{remind}</div>
@@ -107,17 +109,37 @@ export function Today({ data, plan }: { data: AppData; plan: Plan }) {
 
         <div className="rows">
           {GROUP_IDS.map((g) => {
-            if (g === "leg") return (
-              <Tile key={g} id={g} name={GROUPS[g].name} color="var(--leg)" emoji={EMOJI[g]}
+            if (g === "leg") return data.legumesHidden ? null : (
+              <div key={g} className="leg-swipe"
+                onTouchStart={(e) => {
+                  const touch = e.touches[0];
+                  legTouch.current = e.touches.length === 1 ? { id: touch.identifier, x: touch.clientX, y: touch.clientY } : null;
+                }}
+                onTouchCancel={() => { legTouch.current = null; }}
+                onTouchEnd={(e) => {
+                  const start = legTouch.current;
+                  legTouch.current = null;
+                  if (!start) return;
+                  const touch = Array.from(e.changedTouches).find((t) => t.identifier === start.id);
+                  if (!touch) return;
+                  const dx = touch.clientX - start.x;
+                  if (Math.abs(dx) >= 48 && Math.abs(dx) > 1.5 * Math.abs(touch.clientY - start.y)) setLegActions(dx < 0);
+                }}>
+              <Tile id={g} name={GROUPS[g].name} color="var(--leg)" emoji={EMOJI[g]}
                 value={fmt(legWeek)} goal={legGoal ? `/${legGoal}` : ""} pct={legGoal ? legWeek / legGoal : undefined}
                 sub="за неделю"
                 label={legGoal && legWeek >= legGoal ? "цель недели есть" : legGoal ? `ещё ${fmt(legGoal - legWeek)} за неделю` : "за неделю"}
                 canMinus={eaten[g] > 0}
-                onOpen={() => setOpen(g)}
+                onOpen={() => { setLegActions(false); setOpen(g); }}
                 onPlus={() => data.add(date, g, "Порция", fromDisplay(g, 1))}
                 onMinus={() => data.minus(date, g, fromDisplay(g, 1))}
                 unitName="порция"
               />
+              {legActions && <button className="btn secondary block" onClick={() => {
+                setLegActions(false);
+                data.setLegumesHidden(true);
+              }}>Скрыть бобовые</button>}
+              </div>
             );
             const n = toDisplay(g, eaten[g]);
             const goal = toDisplay(g, goals[g]);
@@ -161,6 +183,7 @@ export function Today({ data, plan }: { data: AppData; plan: Plan }) {
             unitName="порция"
           />
         </div>
+        {data.legumesHidden && <button className="link leg-restore" onClick={() => data.setLegumesHidden(false)}>Вернуть бобовые в трекер</button>}
         <div className="sugar-line">
           <span>{SUGAR.line}</span>
           <BangButton onClick={() => setOpen("sugar")} label="Сахар: подробнее" />
@@ -294,6 +317,10 @@ export function GroupSheet({ g, date, isToday, data, goal, veg, onClose }: {
       {/* Блок «Отмечено сегодня» убран (Вика 20.11): счёт уже наверху («Сегодня N из M»); отмена — минусом на главном экране */}
       {fromLeg > 0 && <p className="muted small">Из бобовых: {portions(fromLeg)} — засчитано в белок автоматически.</p>}
       {g === "leg" && <p className="muted small">Каждая порция бобовых засчитывается и в белок за этот день.</p>}
+      {g === "leg" && !data.legumesHidden && <button className="link" onClick={() => {
+        data.setLegumesHidden(true);
+        onClose();
+      }}>Скрыть бобовые из трекера</button>}
       {/* Списки продуктов по макету Вики 25.10: подзаголовки, простой список, мера справа */}
       {(cheatFor(g, veg) ?? [{ title: "Продукты", items: foods.map((f) => [f.name, foodMeasure(g, f)] as [string, string]) }]).map((sec) => (
         <div key={sec.title}>

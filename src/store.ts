@@ -8,6 +8,7 @@ import { KEYS, clearAll, readRaw, writeRaw } from "./storage";
 export function useAppData() {
   const [plan, setPlanState] = useState<Plan | null>(() => loadPlan());
   const [log, setLog] = useState<Log>(() => loadLog());
+  const [legumesHidden, setLegumesHiddenState] = useState(() => readRaw(KEYS.legumesHidden) === "1");
   const [weights, setWeights] = useState<Weights>(() => loadWeights());
   const [onboarded, setOnboardedState] = useState<boolean>(() => readRaw(KEYS.onboarded) === "1");
 
@@ -68,16 +69,22 @@ export function useAppData() {
     setOnboardedState(true);
   }, []);
 
+  const setLegumesHidden = useCallback((hidden: boolean) => {
+    writeRaw(KEYS.legumesHidden, hidden ? "1" : "0");
+    setLegumesHiddenState(hidden);
+  }, []);
+
   const reset = useCallback(() => {
     clearAll();
     writeRaw(KEYS.units, "hands1");
     setPlanState(null);
     setLog({});
+    setLegumesHiddenState(false);
     setWeights({});
     setOnboardedState(false);
   }, []);
 
-  return { plan, log, weights, onboarded, add, removeAt, minus, setWeight, setPlan, setOnboarded, reset };
+  return { plan, log, weights, onboarded, legumesHidden, add, removeAt, minus, setWeight, setPlan, setOnboarded, setLegumesHidden, reset };
 }
 
 export type AppData = ReturnType<typeof useAppData>;

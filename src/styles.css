@@ -350,7 +350,11 @@ nav.tabs a[aria-current="page"] svg { stroke-width: 2.4; }
 .sugar-top { text-align: center; }
 .sugar-top b { display: block; font-size: 1.15rem; color: var(--ink); }
 .sugar-top p { margin: 4px 0 0; }
-.sugar-names { margin: 6px 0 0; line-height: 1.6; }
+.sugar-names { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 4px 0 0; padding: 0; }
+.sugar-names li { padding: 4px 10px; border-radius: 999px; background: var(--track); font-size: .85rem; }
+.leg-swipe { display: grid; gap: 6px; touch-action: pan-y; }
+.leg-restore, .calc-help { align-self: flex-start; text-align: left; }
+.dish-card img { display: block; width: 100%; height: clamp(110px, 42vw, 174px); object-fit: contain; }
 /* Анкета подбора плана (#/calc) */
 .calc { min-height: calc(100dvh - 40px); display: flex; flex-direction: column; gap: 20px; padding-top: 4px; }
 .calc h1 { font-size: 1.5rem; margin: 0; }

@@ -28,7 +28,7 @@ export function SugarSheet({ onClose }: { onClose: () => void }) {
       <div className="card">
         <div className="eyebrow">Многоликий сахар</div>
         <p className="muted small">Так добавленный сахар пишут в составе:</p>
-        {SUGAR.names.map((n) => <p className="sugar-names" key={n}>{n}</p>)}
+        <ul className="sugar-names" role="list">{SUGAR.names.map((n) => <li key={n}>{n}</li>)}</ul>
       </div>
       <div className="card">
         <div className="eyebrow">Как читать этикетку</div>

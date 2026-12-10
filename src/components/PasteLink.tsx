@@ -5,7 +5,7 @@ import { useState } from "react";
 import { planFromText } from "../plan";
 import { go } from "../store";
 
-export function PasteLink({ compact }: { compact?: boolean }) {
+export function PasteLink() {
   const [text, setText] = useState("");
   const [err, setErr] = useState("");
   const open = (t: string) => {
@@ -25,7 +25,6 @@ export function PasteLink({ compact }: { compact?: boolean }) {
   };
   return (
     <form className="stack" style={{ gap: 8 }} onSubmit={(e) => { e.preventDefault(); open(text); }}>
-      {!compact && <p className="muted small">Скопируй ссылку из сообщения специалиста и вставь её сюда. Так план сохранится именно в этом приложении.</p>}
       <label className="field"><span>Ссылка на план</span>
         <input value={text} onChange={(e) => { setText(e.target.value); setErr(""); }} placeholder="https://…#plan=…"
           inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-invalid={!!err} aria-describedby="paste-err" /></label>

@@ -5,6 +5,7 @@ export const PREFIX = "dv2-";
 export const KEYS = {
   plan: PREFIX + "plan",
   log: PREFIX + "log",
+  legumesHidden: PREFIX + "legumesHidden",
   weight: PREFIX + "weight",
   onboarded: PREFIX + "onboarded",
   theme: PREFIX + "theme",

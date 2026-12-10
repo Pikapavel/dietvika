@@ -45,13 +45,12 @@ export function Builder() {
   const sug = useMemo(() => (valid ? suggestLevel(sex, act, A, H, W, goal, st, targetOk ? T : undefined) : null),
     [valid, sex, act, A, H, W, goal, st, targetOk, T]);
   const level = levelOverride ?? sug?.level ?? 1800;
-  // предложенные цели: таблица Вики (версия 2), у вегетарианца белок ×1,5
   const table = suggestedGoals(level, veg);
 
   const effective = (g: DailyId) => {
     const v = goalEdits[g];
     const n = v === undefined || v === "" ? NaN : Number(v.replace(",", "."));
-    return Number.isFinite(n) && n >= 0 ? n : table[g];
+    return Number.isInteger(n) && n >= 0 && n <= 20 ? n : table[g];
   };
 
   const make = () => {
@@ -138,17 +137,21 @@ export function Builder() {
         </div>
 
         <div className="card">
-          <div className="eyebrow">Расчёт (NASEM 2023)</div>
+          <div className="eyebrow">Подбор уровня плана</div>
           {sug ? (
             <>
               <dl className="kv" style={{ margin: 0 }}>
-                <dt>Расход (TEE){st !== "none" ? " с прибавкой" : ""}</dt><dd>{kcal(sug.tee)} ккал</dd>
-                <dt>BMR (Mifflin–St Jeor)</dt><dd>{kcal(sug.bmr)} ккал</dd>
+                <dt>Расход энергии (TEE) по NASEM 2023{st !== "none" ? " с прибавкой" : ""}</dt><dd>{kcal(sug.tee)} ккал</dd>
                 {targetOk && <><dt>Расход при целевом весе</dt><dd>{kcal(sug.target)} ккал</dd></>}
                 <dt>Предложенный уровень</dt><dd>{sug.level} ккал</dd>
               </dl>
-              <p className="result-line">{goal === "maintain" || st !== "none" ? "Для поддержания текущего веса" : "Для достижения цели"} может подойти план на <b>{sug.level} ккал</b> в день.</p>
-              <p className="muted small">{sug.note}{needTarget && !targetOk ? " Введи целевой вес — пока план посчитан для текущего веса." : ""} Можно выбрать другой уровень по реальной ситуации клиента.</p>
+              <p className="muted small">{needTarget && !targetOk
+                ? "Уровень пока подобран по текущему весу. Введи целевой вес, чтобы пересчитать."
+                : sug.note} Можно выбрать другой уровень с учётом ситуации клиента.</p>
+              <details>
+                <summary>Справочно: базовый обмен (BMR)</summary>
+                <p className="muted small">По формуле Миффлина — Сан Жеора: {kcal(sug.bmr)} ккал в день. Уровень плана подбирается по расходу энергии (TEE).</p>
+              </details>
             </>
           ) : <p className="muted">Заполни возраст (19+), рост и вес.</p>}
           <label className="field"><span>Уровень плана</span>
@@ -161,20 +164,20 @@ export function Builder() {
           <div className="eyebrow">Цели в день (можно поправить)</div>
           <label className="check">
             <input type="checkbox" checked={veg} onChange={(e) => setVeg(e.target.checked)} />
-            <span>Вегетарианец (белок ×1,5)</span>
+            <span>Вегетарианский план (цель по белку ×1,5 с округлением)</span>
           </label>
           <div className="grid3">
             {DAILY_IDS.map((g) => (
               <label className="field" key={g}><span>{GROUPS[g].name}</span>
-                <input inputMode="decimal" value={goalEdits[g] ?? String(table[g]).replace(".", ",")}
+                <input type="number" min="0" max="20" step="1" inputMode="numeric" value={goalEdits[g] ?? String(table[g])}
                   onChange={(e) => setGoalEdits({ ...goalEdits, [g]: e.target.value })} /></label>
             ))}
             <label className="field"><span>Бобовые, в неделю</span>
               <input inputMode="numeric" value={legWeek} onChange={(e) => setLegWeek(e.target.value)} aria-describedby="leg-hint" /></label>
             <label className="field"><span>Вода, стаканов</span><input inputMode="numeric" value={water} onChange={(e) => setWater(e.target.value)} /></label>
           </div>
-          <p className="muted small">Цели — в порциях «1 рука = 1 порция» по таблице Вики (версия 2): ладони белка, горсти зерновых, кулаки фруктов и овощей, стаканы молочного. Фрукты и овощи — не меньше 5.</p>
-          <p className="muted small" id="leg-hint">Бобовые — порций за неделю (0–14), 1 порция = 1 горсть варёных фасоли, нута или чечевицы (100–125 г), по умолчанию 4 в неделю. В белок и овощи не входят.</p>
+          <p className="muted small">Указывай целые порции. По таблице Вики (версия 2) это ладони белка, горсти зерновых, кулаки фруктов и овощей, стаканы молочного. Фрукты и овощи — не меньше 5.</p>
+          <p className="muted small" id="leg-hint">Бобовые — порций за неделю (0–14), по умолчанию 4. Одна порция — горсть варёной фасоли, нута или чечевицы (100–125 г). Порция бобовых засчитывается в белок за этот день.</p>
           <label className="field"><span>Старт плана</span><input type="date" value={start} onChange={(e) => setStart(e.target.value || todayIso())} /></label>
         </div>
 
