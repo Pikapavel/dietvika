@@ -82,10 +82,9 @@ export const GROUPS: Record<GroupId, GroupInfo> = {
 export const WATER = {
   name: "Вода",
   shape: "drop" as Shape,
-  ml: 250,
+  ml: 200,
   defaultGoal: 8,
-  hint: "1 отметка = 1 стакан воды, 250 мл.",
-  why: "Чай, кофе без сахара и вода считаются. Сладкие напитки — нет.",
+  guidance: "Ориентир для взрослого — 8–10 стаканов (1,6–2 л) в день. В жару и при физической нагрузке жидкости может понадобиться больше.",
 };
 
 export const FREE = {

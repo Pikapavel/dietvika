@@ -1,6 +1,6 @@
 // Наглядные куски методики: гарвардская тарелка, пример дня (по модели BNF), советы.
 import type React from "react";
-import { DAILY_IDS, GROUPS, type DailyId, type Shape } from "../units";
+import { DAILY_IDS, GROUPS, WATER, type DailyId, type Shape } from "../units";
 import { HandIcon } from "./HandIcon";
 import { BangButton } from "./SugarSheet";
 
@@ -149,7 +149,7 @@ export function Tips({ onSugar }: { onSugar: () => void }) {
       <p><strong>Сок, смузи и сухофрукты.</strong> Небольшой стакан 100% сока или смузи (150 мл) засчитывается как одна порция фруктов и овощей в день. Остальные порции лучше набрать цельными фруктами и овощами.</p>
       <p><strong>Соль.</strong> До 5 г соли в день (около 1 чайной ложки).</p>
       <p><strong>Орехи, семена, семечки.</strong> Около 30 г в день. Засчитываются в белок.</p>
-      <p><strong>Вода.</strong> Около 6–8 стаканов в день (по 250 мл), больше в жару и при нагрузке.</p>
+      <p><strong>Вода.</strong> {WATER.guidance} Стакан — {WATER.ml} мл.</p>
     </div>
   );
 }

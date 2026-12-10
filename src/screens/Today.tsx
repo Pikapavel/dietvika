@@ -239,7 +239,7 @@ export const EMOJI: Record<GroupId, string> = { fv: "🥦", leg: "🫘", grain: 
 export function groupEmoji(g: GroupId, veg: boolean): string {
   return g === "prot" && veg ? "🥚" : EMOJI[g];
 }
-/** стаканы → литры: 0,25 л на стакан, «1,5» */
+/** Объём воды и напитков в литрах */
 function litres(glasses: number): string {
   return (glasses * WATER.ml / 1000).toLocaleString("ru-RU", { maximumFractionDigits: 2 });
 }
@@ -354,11 +354,12 @@ function foodMeasure(g: GroupId, f: Food): string {
 function WaterSheet({ date, isToday, data, goal, onClose }: { date: ISODate; isToday: boolean; data: AppData; goal: number; onClose: () => void }) {
   const n = sumDay(data.log, date, "water");
   return (
-    <Sheet label={WATER.name} onClose={onClose}>
-      <SheetHead eyebrow={`${isToday ? "Сегодня" : "Вчера"} ${n} из ${goal}`} title={WATER.name} color="var(--water)" onClose={onClose} />
-      <div className="hint">
-        <HandIcon shape="drop" color="var(--water)" />
-        <div><strong>{WATER.hint}</strong><p className="muted" style={{ marginTop: 4 }}>{WATER.why} Цель — {goal} {plural(goal, GLASS)} в день.</p></div>
+    <Sheet label="Вода и напитки" onClose={onClose}>
+      <SheetHead eyebrow={`${isToday ? "Сегодня" : "Вчера"} ${n} из ${goal}`} title="Вода и напитки" color="var(--water)" onClose={onClose} />
+      <div className="ghero"><HandIcon shape={WATER.shape} color="var(--water)" size={96} /></div>
+      <div>
+        <h3 className="gportion">Порция: 1 стакан ({WATER.ml} мл)</h3>
+        <p className="gexample">1 отметка — стакан воды или другого несладкого напитка.</p>
       </div>
       <div className="row-btns">
         {[1, 2].map((k) => (
@@ -368,7 +369,32 @@ function WaterSheet({ date, isToday, data, goal, onClose }: { date: ISODate; isT
           </button>
         ))}
       </div>
-      {/* Блок «Отмечено» убран, как в листах групп (Вика 20.11) */}
+      <div>
+        <h3 className="plist-h">Считаем</h3>
+        <ul className="plist">
+          <li><span>Обычная, минеральная и газированная вода</span></li>
+          <li><span>Чай, травяной чай и кофе</span><small>Без сахара</small></li>
+          <li><span>Чай или кофе с молоком</span><small>Немного молока</small></li>
+          <li><span>Латте, капучино</span><small>Если молока много, отметь ещё ½ порции молочных</small></li>
+        </ul>
+      </div>
+      <div>
+        <h3 className="plist-h">Не считаем в воду</h3>
+        <ul className="plist">
+          <li><span>Сладкие напитки</span><small>Сладкая газировка, чай и кофе с сахаром, энергетики</small></li>
+          <li><span>Сок и смузи</span><small>Отмечай в группе «Фрукты и овощи»</small></li>
+        </ul>
+      </div>
+      <div className="card ginfo">
+        <h3 className="ginfo-h">Полезно знать</h3>
+        <ul>
+          <li>{WATER.guidance} Потребность также может увеличиться при болезни, беременности и кормлении.</li>
+          <li>Чай и кофе без сахара тоже учитываются в общем объёме жидкости.</li>
+          <li>По данным EFSA, для здоровых взрослых — до 400 мг кофеина в день и до 200 мг за раз. При беременности и кормлении — до 200 мг в день из всех источников.</li>
+          <li>Если кофеин мешает спать, попробуй пить напитки с кофеином раньше.</li>
+        </ul>
+        <p className="small muted">Источники: <a href="https://www.efsa.europa.eu/en/topics/topic/caffeine" target="_blank" rel="noopener noreferrer">EFSA</a>, <a href="https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/" target="_blank" rel="noopener noreferrer">NHS</a>.</p>
+      </div>
     </Sheet>
   );
 }
